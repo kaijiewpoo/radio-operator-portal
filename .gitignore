@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Personal Documents & Local Notes
+*.docx
+*.doc
+*.pdf
+*.xlsx
+*.pptx
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, Temp & Cache
+*.log
+*.tmp
+*.bak
+node_modules/
+__pycache__/
+*.py[cod]
+.pio/
+dist/
+build/

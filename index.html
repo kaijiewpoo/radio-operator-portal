@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังสื่อการเรียนรู้: การปฏิบัติงานของพนักงานวิทยุ</title>
+  <meta name="description" content="รวมบทเรียน สไลด์ และเครื่องมือฝึกปฏิบัติสำหรับศึกษาได้ตามอัธยาศัย วิชาการปฏิบัติงานของพนักงานวิทยุ" />
+  <meta name="theme-color" content="#071c14" />
+
+  <!-- Google Fonts: Prompt, Sarabun & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Early theme restore to prevent flash -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('rop_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'Prompt', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            forest: {
+              950: '#04110c',
+              900: '#071c14',
+              850: '#0b281d',
+              800: '#113829',
+              750: '#164533',
+            },
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(7, 28, 20, 0.06), 0 2px 8px -2px rgba(7, 28, 20, 0.04)',
+            'card-dark': '0 8px 28px -4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(52, 211, 153, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- QRCode.js via CDN (with Subresource Integrity) -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+    integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+    defer
+  ></script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+      background-color: #f5faf7;
+      color: #0b1f17;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    html.dark body {
+      background-color: #040d09;
+      color: #ecfdf5;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* Tactical Hero Background */
+    .hero-bg {
+      background-color: #061811;
+      background-image:
+        radial-gradient(circle at 80% 18%, rgba(16, 185, 129, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 14% 86%, rgba(45, 212, 191, 0.16) 0%, transparent 45%),
+        linear-gradient(rgba(110, 231, 183, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 231, 183, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Card Hover & Spotlight Effect */
+    .media-card {
+      position: relative;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .media-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(16, 185, 129, 0.11),
+        transparent 62%
+      );
+    }
+
+    html.dark .media-card::after {
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(52, 211, 153, 0.14),
+        transparent 62%
+      );
+    }
+
+    .media-card:hover::after {
+      opacity: 1;
+    }
+
+    .media-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 38px -12px rgba(5, 150, 105, 0.22), 0 8px 16px -6px rgba(7, 28, 20, 0.10);
+      border-color: rgba(52, 211, 153, 0.72);
+    }
+
+    html.dark .media-card:hover {
+      box-shadow: 0 24px 44px -14px rgba(16, 185, 129, 0.26), 0 0 0 1px rgba(52, 211, 153, 0.45);
+    }
+
+    .media-card .card-cover-art {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .media-card:hover .card-cover-art {
+      transform: scale(1.05);
+    }
+
+    .media-card .btn-arrow {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .media-card:hover .btn-arrow {
+      transform: translate(3px, -2px);
+    }
+
+    /* Live Signal Dot Pulse */
+    @keyframes signalPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .signal-dot {
+      animation: signalPulse 2.3s ease-in-out infinite;
+    }
+
+    /* Progress bar shimmer */
+    @keyframes shimmerMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    .progress-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      animation: shimmerMove 2.6s ease-in-out infinite;
+    }
+
+    /* Card entrance animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Modal / Drawer transitions */
+    .modal-backdrop {
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-panel {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    /* QR Code container alignment */
+    #qrcode-container img,
+    #qrcode-container canvas {
+      margin: 0 auto;
+      border-radius: 0.5rem;
+    }
+
+    /* Morse Lamp Glow */
+    .morse-lamp-on {
+      background-color: #34d399 !important;
+      box-shadow: 0 0 22px 4px rgba(52, 211, 153, 0.85), inset 0 0 8px rgba(255, 255, 255, 0.8);
+      transform: scale(1.08);
+    }
+
+    /* Custom Scrollbar for Reference Modal */
+    .nice-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .nice-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .nice-scroll::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.28);
+      border-radius: 9999px;
+    }
+    .nice-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 185, 129, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/25 selection:text-emerald-950 dark:selection:text-emerald-100">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <nav class="sticky top-0 z-30 bg-forest-950/90 backdrop-blur-md border-b border-emerald-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 ring-1 ring-white/20 shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <span class="font-heading text-sm sm:text-base font-semibold text-white tracking-tight block truncate">
+            Radio Operator Portal
+          </span>
+          <span class="text-[11px] text-emerald-300/80 hidden md:block">
+            สื่อการสอนวิชาการปฏิบัติงานของพนักงานวิทยุ
+          </span>
+        </div>
+      </a>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Quick Reference Toolkit Button -->
+        <button
+          id="nav-ref-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium text-emerald-200 bg-emerald-500/12 hover:bg-emerald-500/22 border border-emerald-400/25 hover:border-emerald-400/50 transition-all duration-200 active:scale-[0.98]"
+          title="คู่มือช่วยจำพนักงานวิทยุ (NATO Phonetic, เสียงรหัสมอร์ส, Q-Codes)"
+        >
+          <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span class="hidden lg:inline">คู่มือช่วยจำวิทยุ</span>
+          <span class="lg:hidden hidden sm:inline">คู่มือ</span>
+        </button>
+
+        <!-- Copy Link Button -->
+        <button
+          id="nav-copy-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium text-emerald-50 bg-forest-850/90 hover:bg-forest-800 border border-emerald-800/80 hover:border-emerald-400/50 transition-all duration-200 active:scale-[0.98]"
+          title="คัดลอกลิงก์หน้าเว็บนี้"
+        >
+          <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden md:inline">คัดลอกลิงก์หน้าเว็บนี้</span>
+          <span class="md:hidden hidden sm:inline">คัดลอก</span>
+        </button>
+
+        <!-- QR Code Button -->
+        <button
+          id="nav-qr-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/25 border border-emerald-400/30 transition-all duration-200 active:scale-[0.98]"
+          title="สร้าง QR Code สำหรับแชร์หน้านี้"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm3 0h2v2h-2v-2zm-3 3h2v3h-2v-3zm3 2h2v1h-2v-1zm-6-5h2v2h-2v-2zm0 4h2v2h-2v-2z" />
+          </svg>
+          <span class="hidden sm:inline">สร้าง QR Code</span>
+          <span class="sm:hidden">QR</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="สลับโหมดกลางวัน / โหมดกลางคืน"
+          title="สลับโหมดกลางวัน / โหมดกลางคืน (Night Ops)"
+          class="p-2 rounded-lg text-emerald-200 hover:text-white bg-forest-850/90 hover:bg-forest-800 border border-emerald-800/80 hover:border-emerald-400/50 transition-all duration-200 active:scale-[0.95]"
+        >
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO HEADER WITH LIVE RF WAVE & ZULU CLOCK ================= -->
+  <header id="hero-section" class="hero-bg relative overflow-hidden border-b border-emerald-900/60">
+    <!-- Live Animated RF Signal Wave Canvas -->
+    <canvas
+      id="rf-wave-canvas"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 w-full h-full opacity-75"
+    ></canvas>
+
+    <!-- Decorative Radar Arcs -->
+    <svg
+      class="pointer-events-none absolute -right-24 -top-24 w-[480px] h-[480px] text-emerald-400/10"
+      viewBox="0 0 400 400"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="200" cy="200" r="60" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" />
+      <circle cx="200" cy="200" r="110" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="200" cy="200" r="160" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 8" />
+      <circle cx="200" cy="200" r="196" stroke="currentColor" stroke-width="1" />
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <!-- Left: Official Title & Actions -->
+        <div class="max-w-3xl">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 text-xs sm:text-sm font-heading font-medium mb-4 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 signal-dot"></span>
+            <span>ศูนย์การเรียนรู้ออนไลน์ • ศึกษาได้ตามอัธยาศัย</span>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="font-heading text-2xl sm:text-4xl lg:text-[2.65rem] font-bold text-white tracking-tight leading-snug sm:leading-tight">
+            คลังสื่อการเรียนรู้:
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-green-300 block sm:inline">
+              การปฏิบัติงานของพนักงานวิทยุ
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="mt-3.5 text-base sm:text-lg text-emerald-100/80 leading-relaxed max-w-2xl">
+            รวมบทเรียน สไลด์ และเครื่องมือฝึกปฏิบัติสำหรับศึกษาได้ตามอัธยาศัย
+          </p>
+
+          <!-- Primary Smart CTAs -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              id="hero-continue-btn"
+              href="https://canva.link/introducing-sm-1-warakorn"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-heading text-sm font-semibold shadow-lg shadow-emerald-500/25 transition-all duration-200 active:scale-[0.98]"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+              </svg>
+              <span id="hero-continue-label">เริ่มเรียนจากสื่อที่ 1</span>
+            </a>
+
+            <button
+              id="hero-ref-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-50 border border-emerald-300/25 hover:border-emerald-300/50 backdrop-blur-sm font-heading text-sm font-medium transition-all duration-200 active:scale-[0.98]"
+            >
+              <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+              </svg>
+              <span>คู่มือช่วยจำวิทยุ &amp; เสียงมอร์ส</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Tactical Telemetry Panel (ZULU / UTC + ICT Clock + Stats) -->
+        <div class="w-full lg:w-auto lg:min-w-[300px] bg-forest-950/70 backdrop-blur-md border border-emerald-400/20 rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-emerald-400/15">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 signal-dot"></span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-300/90">RADIO TIME SYNC</span>
+            </div>
+            <span class="font-mono text-[11px] text-emerald-200/60" id="telemetry-date">-- --- ----</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-3">
+            <div class="rounded-xl bg-emerald-950/60 border border-emerald-500/15 px-3 py-2.5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-300/70">UTC / ZULU</div>
+              <div id="clock-zulu" class="font-mono text-base sm:text-lg font-bold text-emerald-300 tabular-nums mt-0.5">--:--:--Z</div>
+            </div>
+            <div class="rounded-xl bg-emerald-950/60 border border-emerald-500/15 px-3 py-2.5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-300/70">LOCAL (ICT +7)</div>
+              <div id="clock-local" class="font-mono text-base sm:text-lg font-bold text-white tabular-nums mt-0.5">--:--:--</div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-emerald-400/15 flex items-center justify-between text-xs text-emerald-100/75">
+            <span>สื่อทั้งหมด <strong class="font-heading text-white">6</strong> รายการ</span>
+            <span class="text-emerald-300/40">•</span>
+            <span>บทเรียน/สไลด์ <strong class="font-heading text-white">3</strong></span>
+            <span class="text-emerald-300/40">•</span>
+            <span>เครื่องมือ <strong class="font-heading text-white">3</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 relative z-10">
+
+    <!-- Learning Progress Tracker Card -->
+    <section
+      aria-label="ความคืบหน้าการเรียนรู้"
+      class="bg-white dark:bg-forest-900/95 rounded-2xl shadow-card dark:shadow-card-dark border border-emerald-900/10 dark:border-emerald-500/20 p-4 sm:p-5 mb-5"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-heading text-sm font-semibold text-slate-900 dark:text-emerald-50">
+              ความคืบหน้าการศึกษาด้วยตนเอง
+            </h2>
+            <p id="progress-subtitle" class="text-xs text-slate-500 dark:text-emerald-200/65">
+              กด "เรียนแล้ว" บนการ์ดแต่ละใบเพื่อบันทึกความคืบหน้าบนอุปกรณ์นี้
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 self-end sm:self-center">
+          <span id="progress-badge" class="font-mono text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/25 px-3 py-1 rounded-full">
+            0 / 6 (0%)
+          </span>
+          <button
+            id="reset-progress-btn"
+            type="button"
+            class="hidden text-xs font-heading text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+            title="ล้างประวัติการเรียนที่บันทึกไว้"
+          >
+            รีเซ็ต
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 rounded-full bg-emerald-100/80 dark:bg-forest-950 overflow-hidden">
+        <div
+          id="progress-bar-fill"
+          class="relative h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-green-400 transition-all duration-500 ease-out progress-shimmer"
+          style="width: 0%"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Filter, View Switcher & Search Control Bar -->
+    <section
+      aria-label="ค้นหาและกรองสื่อการเรียนรู้"
+      class="bg-white dark:bg-forest-900/95 rounded-2xl shadow-card dark:shadow-card-dark border border-emerald-900/10 dark:border-emerald-500/20 p-4 sm:p-5 mb-8"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="หมวดหมู่สื่อการสอน">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn active font-heading text-sm font-medium px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2"
+          >
+            <span>ทั้งหมด</span>
+            <span class="count-badge text-xs px-2 py-0.5 rounded-full">6</span>
+          </button>
+
+          <button
+            type="button"
+            data-filter="lesson-slide"
+            class="filter-btn font-heading text-sm font-medium px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2"
+          >
+            <span>บทเรียน/สไลด์</span>
+            <span class="count-badge text-xs px-2 py-0.5 rounded-full">3</span>
+          </button>
+
+          <button
+            type="button"
+            data-filter="tool-practice"
+            class="filter-btn font-heading text-sm font-medium px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2"
+          >
+            <span>เครื่องมือ/แบบฝึก</span>
+            <span class="count-badge text-xs px-2 py-0.5 rounded-full">3</span>
+          </button>
+        </div>
+
+        <!-- Right: Search + View Mode Switch -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <!-- Search Input -->
+          <div class="relative flex-1 lg:w-72 xl:w-80">
+            <label for="search-input" class="sr-only">ค้นหาสื่อการเรียนรู้</label>
+            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 dark:text-emerald-300/50">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="ค้นหาชื่อสื่อ หรือหัวข้อ... (กด /)"
+              autocomplete="off"
+              class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-emerald-50/50 dark:bg-forest-950/80 border border-slate-200 dark:border-emerald-800/70 text-sm text-slate-800 dark:text-emerald-50 placeholder:text-slate-400 dark:placeholder:text-emerald-200/40 focus:bg-white dark:focus:bg-forest-950 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
+            />
+            <button
+              id="search-clear-btn"
+              type="button"
+              aria-label="ล้างคำค้นหา"
+              class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-emerald-200 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- View Switcher (Grid vs Learning Path) -->
+          <div class="inline-flex p-1 rounded-xl bg-emerald-50/80 dark:bg-forest-950/80 border border-emerald-900/10 dark:border-emerald-800/70 shrink-0 self-start sm:self-auto" role="group" aria-label="รูปแบบการแสดงผล">
+            <button
+              id="view-grid-btn"
+              type="button"
+              data-view="grid"
+              class="view-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-medium transition-all"
+              title="มุมมองการ์ด (Grid)"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
+              <span>การ์ด</span>
+            </button>
+            <button
+              id="view-path-btn"
+              type="button"
+              data-view="path"
+              class="view-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-medium transition-all"
+              title="มุมมองเส้นทางการเรียนรู้ตามลำดับ"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <span>เส้นทางเรียน</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Counter Row -->
+      <div class="mt-3 pt-3 border-t border-slate-100 dark:border-emerald-800/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 dark:text-emerald-200/65">
+        <p id="result-status">แสดงสื่อการเรียนรู้ทั้งหมด 6 รายการ</p>
+        <p class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 dark:text-emerald-200/50">
+          <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+          คลิก "เข้าสู่บทเรียน" เพื่อเปิดแท็บใหม่ หรือกดไอคอน QR บนการ์ดเพื่อแชร์เฉพาะสื่อนั้น
+        </p>
+      </div>
+    </section>
+
+    <!-- Cards Container (Switches dynamically between Grid and Learning Path) -->
+    <section aria-label="รายการสื่อการสอน">
+      <div id="media-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div
+        id="empty-state"
+        class="hidden text-center py-16 px-6 bg-white dark:bg-forest-900/90 rounded-2xl border border-dashed border-emerald-300 dark:border-emerald-700/60"
+      >
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 flex items-center justify-center text-emerald-600 dark:text-emerald-300 mb-4">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <h3 class="font-heading text-lg font-semibold text-slate-800 dark:text-emerald-50">ไม่พบสื่อการสอนที่ตรงกับการค้นหา</h3>
+        <p class="mt-1.5 text-sm text-slate-500 dark:text-emerald-200/65">ลองเปลี่ยนคำค้นหา หรือเลือกดูสื่อทั้งหมดอีกครั้ง</p>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-heading font-medium transition-colors"
+        >
+          ล้างตัวกรองทั้งหมด
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-forest-950 text-emerald-100/60 border-t border-emerald-900/60 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="text-center sm:text-left">
+        <p class="font-heading font-medium text-emerald-50">
+          คลังสื่อการเรียนรู้: การปฏิบัติงานของพนักงานวิทยุ
+        </p>
+        <p class="text-xs text-emerald-200/45 mt-1">
+          ออกแบบเพื่อการศึกษาด้วยตนเองตามอัธยาศัย รองรับการใช้งานทุกอุปกรณ์
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          id="footer-ref-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-medium text-emerald-200 hover:text-white bg-forest-900 hover:bg-forest-800 border border-emerald-900 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          คู่มือช่วยจำวิทยุ
+        </button>
+        <button
+          id="footer-copy-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-medium text-emerald-100/80 hover:text-white bg-forest-900 hover:bg-forest-800 border border-emerald-900 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          คัดลอกลิงก์หน้าเว็บนี้
+        </button>
+        <button
+          id="footer-qr-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-medium text-emerald-300 hover:text-white bg-emerald-500/12 hover:bg-emerald-600 border border-emerald-500/30 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm3 0h2v2h-2v-2zm-3 3h2v3h-2v-3zm3 2h2v1h-2v-1zm-6-5h2v2h-2v-2zm0 4h2v2h-2v-2z" />
+          </svg>
+          สร้าง QR Code
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= QR CODE MODAL (SUPPORTS PORTAL & PER-CARD QR) ================= -->
+  <div
+    id="qr-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+  >
+    <div id="qr-modal-backdrop" class="modal-backdrop fixed inset-0 bg-forest-950/75 backdrop-blur-sm opacity-0"></div>
+
+    <div
+      id="qr-modal-panel"
+      class="modal-panel relative z-10 w-full max-w-md bg-white dark:bg-forest-900 rounded-2xl shadow-2xl border border-emerald-900/15 dark:border-emerald-500/25 overflow-hidden opacity-0 scale-95"
+    >
+      <!-- Header -->
+      <div class="bg-forest-950 px-6 py-4 flex items-center justify-between border-b border-emerald-900/60">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm3 0h2v2h-2v-2zm-3 3h2v3h-2v-3zm3 2h2v1h-2v-1zm-6-5h2v2h-2v-2zm0 4h2v2h-2v-2z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 id="qr-modal-title" class="font-heading text-base font-semibold text-white truncate">
+              QR Code สำหรับแชร์หน้า Portal
+            </h2>
+            <p class="text-xs text-emerald-200/70">สแกนเพื่อเข้าสู่สื่อการเรียนรู้ได้ทันที</p>
+          </div>
+        </div>
+        <button
+          id="qr-close-btn"
+          type="button"
+          aria-label="ปิดหน้าต่าง"
+          class="p-1.5 rounded-lg text-emerald-200/70 hover:text-white hover:bg-forest-800 transition-colors shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 text-center">
+        <div class="inline-block p-4 bg-white rounded-2xl border-2 border-emerald-100 shadow-inner">
+          <div id="qrcode-container" class="w-[216px] h-[216px] flex items-center justify-center"></div>
+        </div>
+
+        <p id="qr-target-label" class="mt-4 font-heading text-sm font-semibold text-slate-800 dark:text-emerald-50 leading-snug">
+          คลังสื่อการเรียนรู้: การปฏิบัติงานของพนักงานวิทยุ
+        </p>
+
+        <!-- Editable URL box -->
+        <div class="mt-3 text-left">
+          <label for="qr-url-input" class="block text-xs font-heading font-medium text-slate-500 dark:text-emerald-200/65 mb-1">
+            ลิงก์ปลายทางของ QR Code
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="qr-url-input"
+              type="url"
+              class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-emerald-50/40 dark:bg-forest-950 border border-slate-200 dark:border-emerald-800/70 text-xs text-slate-700 dark:text-emerald-100 font-mono focus:bg-white dark:focus:bg-forest-950 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+            />
+            <button
+              id="qr-update-btn"
+              type="button"
+              class="px-3 py-2 rounded-lg bg-emerald-50 dark:bg-forest-800 hover:bg-emerald-100 dark:hover:bg-forest-750 text-emerald-800 dark:text-emerald-200 text-xs font-heading font-medium transition-colors shrink-0"
+            >
+              อัปเดต
+            </button>
+          </div>
+          <p id="qr-local-note" class="hidden mt-2 text-[11px] text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-700/50 rounded-lg px-2.5 py-1.5">
+            กำลังเปิดจากไฟล์ในเครื่อง เมื่อนำไป Deploy บน GitHub Pages หรือ Vercel ลิงก์จะเปลี่ยนเป็น URL ออนไลน์ให้อัตโนมัติ
+          </p>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button
+            id="qr-copy-url-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-forest-800 hover:bg-emerald-100 dark:hover:bg-forest-750 text-emerald-900 dark:text-emerald-100 text-sm font-heading font-medium transition-colors"
+          >
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            คัดลอกลิงก์
+          </button>
+
+          <button
+            id="qr-download-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-heading font-medium shadow-md shadow-emerald-600/20 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            บันทึก PNG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RADIO OPERATOR QUICK REFERENCE & LIVE MORSE TOOLKIT MODAL ================= -->
+  <div
+    id="ref-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ref-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5"
+  >
+    <div id="ref-modal-backdrop" class="modal-backdrop fixed inset-0 bg-forest-950/80 backdrop-blur-sm opacity-0"></div>
+
+    <div
+      id="ref-modal-panel"
+      class="modal-panel relative z-10 w-full max-w-4xl max-h-[90vh] bg-white dark:bg-forest-900 rounded-2xl shadow-2xl border border-emerald-900/15 dark:border-emerald-500/25 flex flex-col overflow-hidden opacity-0 scale-95"
+    >
+      <!-- Header -->
+      <div class="bg-forest-950 px-5 sm:px-6 py-4 flex items-center justify-between border-b border-emerald-900/60 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="ref-modal-title" class="font-heading text-base sm:text-lg font-semibold text-white">
+              คู่มือช่วยจำพนักงานวิทยุ (Quick Reference &amp; CW Audio)
+            </h2>
+            <p class="text-xs text-emerald-200/70">คลิกตัวอักษรเพื่อฟังเสียงรหัสมอร์สจริง 700 Hz หรือทดลองส่งสัญญาณได้ทันที</p>
+          </div>
+        </div>
+        <button
+          id="ref-close-btn"
+          type="button"
+          aria-label="ปิดคู่มือ"
+          class="p-1.5 rounded-lg text-emerald-200/70 hover:text-white hover:bg-forest-800 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs Bar -->
+      <div class="bg-emerald-50/70 dark:bg-forest-950/60 px-5 sm:px-6 pt-3 pb-0 border-b border-emerald-900/10 dark:border-emerald-800/60 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button
+          type="button"
+          data-ref-tab="phonetic"
+          class="ref-tab-btn font-heading text-xs sm:text-sm font-medium px-4 py-2.5 rounded-t-xl border-b-2 transition-colors whitespace-nowrap"
+        >
+          NATO Phonetic &amp; เสียงมอร์ส
+        </button>
+        <button
+          type="button"
+          data-ref-tab="qcodes"
+          class="ref-tab-btn font-heading text-xs sm:text-sm font-medium px-4 py-2.5 rounded-t-xl border-b-2 transition-colors whitespace-nowrap"
+        >
+          ประมวล Q-Codes &amp; คำขานวิทยุ
+        </button>
+        <button
+          type="button"
+          data-ref-tab="bands"
+          class="ref-tab-btn font-heading text-xs sm:text-sm font-medium px-4 py-2.5 rounded-t-xl border-b-2 transition-colors whitespace-nowrap"
+        >
+          ย่านความถี่ HF/VHF/UHF &amp; RST
+        </button>
+      </div>
+
+      <!-- Tab Panels Container -->
+      <div class="p-5 sm:p-6 overflow-y-auto nice-scroll flex-1">
+
+        <!-- TAB 1: NATO Phonetic + Live CW Morse Transmitter -->
+        <div id="ref-panel-phonetic" class="ref-panel space-y-5">
+          <!-- Interactive Mini Morse Transmitter Bar -->
+          <div class="rounded-2xl bg-forest-950 text-emerald-50 p-4 border border-emerald-500/25">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="flex items-center gap-3 shrink-0">
+                <div
+                  id="morse-lamp"
+                  class="w-4 h-4 rounded-full bg-emerald-950 border border-emerald-400/50 transition-all duration-75"
+                  title="ไฟสัญญาณ CW"
+                ></div>
+                <span class="font-mono text-xs text-emerald-300 uppercase tracking-wider">CW TX • 700Hz</span>
+              </div>
+
+              <div class="flex-1 flex gap-2">
+                <input
+                  id="morse-text-input"
+                  type="text"
+                  maxlength="32"
+                  value="CQ SIGNAL"
+                  placeholder="พิมพ์อักษรอังกฤษ/ตัวเลข เช่น SOS, CQ, HS1..."
+                  class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-forest-900 border border-emerald-700/70 text-xs sm:text-sm font-mono uppercase text-emerald-100 placeholder:text-emerald-200/35 focus:outline-none focus:border-emerald-400"
+                />
+                <button
+                  id="morse-play-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-heading text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <span id="morse-play-label">ส่งเสียง</span>
+                </button>
+              </div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-2 text-xs font-mono text-emerald-300/80">
+              <span id="morse-preview" class="truncate">-.-. --.- / ... .. --. -. .- .-..</span>
+              <span class="text-[11px] text-emerald-200/50 shrink-0">คลิกการ์ดด้านล่างเพื่อฟังทีละตัว</span>
+            </div>
+          </div>
+
+          <!-- Phonetic Alphabet Grid -->
+          <div id="phonetic-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 2: Q-Codes & Voice Prosigns -->
+        <div id="ref-panel-qcodes" class="ref-panel hidden space-y-5">
+          <div>
+            <h3 class="font-heading text-sm font-semibold text-emerald-800 dark:text-emerald-300 mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              ประมวล Q-Codes ที่ใช้งานบ่อย
+            </h3>
+            <div id="qcodes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-heading text-sm font-semibold text-emerald-800 dark:text-emerald-300 mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+              คำขานมาตรฐานวิทยุโทรศัพท์ (Voice Procedure Words)
+            </h3>
+            <div id="prowords-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Frequency Bands & RST Signal Report -->
+        <div id="ref-panel-bands" class="ref-panel hidden space-y-5">
+          <div>
+            <h3 class="font-heading text-sm font-semibold text-emerald-800 dark:text-emerald-300 mb-3">
+              ย่านความถี่หลักในการติดต่อสื่อสารวิทยุ
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-emerald-900/10 dark:border-emerald-700/50">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-emerald-50 dark:bg-forest-950 font-heading text-emerald-900 dark:text-emerald-200">
+                  <tr>
+                    <th class="px-4 py-2.5">ย่าน</th>
+                    <th class="px-4 py-2.5">ช่วงความถี่</th>
+                    <th class="px-4 py-2.5">ลักษณะการแพร่กระจายคลื่น</th>
+                    <th class="px-4 py-2.5">การใช้งานหลัก</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-emerald-800/40 text-slate-700 dark:text-emerald-100/85">
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-emerald-700 dark:text-emerald-300">HF (AM/SSB)</td>
+                    <td class="px-4 py-2.5 font-mono">3 – 30 MHz</td>
+                    <td class="px-4 py-2.5">คลื่นฟ้าสะท้อนชั้นไอโอโนสเฟียร์ (Skywave) และ NVIS (2–10 MHz)</td>
+                    <td class="px-4 py-2.5">ติดต่อระยะไกล / ข้ามภูเขาและภูมิประเทศปิด</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-teal-700 dark:text-teal-300">VHF (FM)</td>
+                    <td class="px-4 py-2.5 font-mono">30 – 300 MHz</td>
+                    <td class="px-4 py-2.5">คลื่นตรงตามแนวสายตา (Line of Sight)</td>
+                    <td class="px-4 py-2.5">สื่อสารทางยุทธวิธีระยะใกล้–กลาง เสียงคมชัด</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-green-700 dark:text-green-300">UHF (FM)</td>
+                    <td class="px-4 py-2.5 font-mono">300 – 3,000 MHz</td>
+                    <td class="px-4 py-2.5">แนวสายตา ทะลุผ่านสิ่งปลูกสร้าง/ในอาคารได้ดี</td>
+                    <td class="px-4 py-2.5">พื้นที่เมือง อาคารสูง ดาวเทียมสื่อสาร</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl p-4 bg-emerald-50/60 dark:bg-forest-950/70 border border-emerald-900/10 dark:border-emerald-800/60">
+              <h4 class="font-heading text-sm font-semibold text-emerald-900 dark:text-emerald-200 mb-2">
+                ระดับความชัดเจน (Readability: 1–5)
+              </h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-emerald-100/80">
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">5</strong> — ชัดเจนดีมาก (Loud &amp; Clear / Perfectly readable)</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">4</strong> — ชัดเจนดี ไม่มีปัญหา (Readable with no difficulty)</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">3</strong> — พอรับฟังได้แต่มีอุปสรรคบ้าง</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">2</strong> — รับฟังได้ยากมาก ได้เป็นบางคำ</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">1</strong> — ไม่สามารถรับฟังได้ (Unreadable)</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl p-4 bg-emerald-50/60 dark:bg-forest-950/70 border border-emerald-900/10 dark:border-emerald-800/60">
+              <h4 class="font-heading text-sm font-semibold text-emerald-900 dark:text-emerald-200 mb-2">
+                ระดับความแรงสัญญาณ (Signal Strength: 1–9)
+              </h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-emerald-100/80">
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">S9</strong> — สัญญาณแรงมากที่สุด (Extremely strong)</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">S7–S8</strong> — สัญญาณแรงดี (Moderately strong / Strong)</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">S5–S6</strong> — สัญญาณปานกลาง–ดี (Fairly good / Good)</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">S3–S4</strong> — สัญญาณอ่อน (Weak / Fair)</li>
+                <li><strong class="font-mono text-emerald-700 dark:text-emerald-300">S1–S2</strong> — สัญญาณอ่อนมากแทบไม่ได้ยิน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-forest-950 text-white text-sm font-heading shadow-xl border border-emerald-500/35">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">คัดลอกลิงก์เรียบร้อยแล้ว</span>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION SCRIPT ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ================================================================
+      // 1. MEDIA CATALOG DATA (6 Items — Ordered #01 to #06)
+      // ================================================================
+      const MEDIA_ITEMS = [
+        {
+          id: 'introducing-sm1-warakorn',
+          order: 1,
+          title: 'Introducing SM.1 Warakorn',
+          category: 'สไลด์',
+          filterGroup: 'lesson-slide',
+          description: 'สื่อนำเสนอแนะนำตัวประกอบการเรียนการสอน',
+          url: 'https://canva.link/introducing-sm-1-warakorn',
+          sourceLabel: 'Canva Slides',
+          stepHint: 'ขั้นที่ 1 • ปฐมนิเทศและแนะนำผู้สอน',
+          artwork: 'intro-slide',
+          keywords: 'สไลด์ แนะนำตัว บรรยาย Canva SM.1 Warakorn',
+        },
+        {
+          id: 'radio-operator-slides',
+          order: 2,
+          title: 'การปฏิบัติงานของพนักงานวิทยุ',
+          category: 'สไลด์',
+          filterGroup: 'lesson-slide',
+          description: 'สไลด์บรรยายขั้นตอนการปฏิบัติงานของพนักงานวิทยุ',
+          url: 'https://canva.link/mzptm2afi230jr2',
+          sourceLabel: 'Canva Slides',
+          stepHint: 'ขั้นที่ 2 • ภาพรวมหน้าที่และขั้นตอนปฏิบัติ',
+          artwork: 'operator-slide',
+          keywords: 'พนักงานวิทยุ ขั้นตอน ปฏิบัติงาน สไลด์ บรรยาย Canva',
+        },
+        {
+          id: 'antenna-atelier',
+          order: 3,
+          title: 'Antenna Atelier',
+          category: 'เครื่องมือ/แบบฝึก',
+          filterGroup: 'tool-practice',
+          description: 'สื่อและเครื่องมือเรียนรู้เรื่องสายอากาศ',
+          url: 'https://kaijiewpoo.github.io/HF-ATENNA',
+          sourceLabel: 'เครื่องมือโต้ตอบ',
+          stepHint: 'ขั้นที่ 3 • ฝึกทำความเข้าใจสายอากาศ HF',
+          artwork: 'antenna',
+          keywords: 'สายอากาศ HF antenna dipole yagi ความถี่ เครื่องมือ แบบฝึก',
+        },
+        {
+          id: 'morse-room',
+          order: 4,
+          title: 'MORSE ROOM — สื่อการสอนรหัสมอร์สและระเบียบการวิทยุ',
+          category: 'เครื่องมือ/แบบฝึก',
+          filterGroup: 'tool-practice',
+          description: 'แบบฝึกหัดและสื่อการสอนสำหรับการเรียนรู้รหัสมอร์ส',
+          url: 'https://moreroom-abcde.web.app/',
+          sourceLabel: 'แบบฝึกปฏิบัติ',
+          stepHint: 'ขั้นที่ 4 • ฝึกฟังและรับ-ส่งรหัสมอร์ส (CW)',
+          artwork: 'morse',
+          keywords: 'รหัสมอร์ส morse code cw เคาะรหัส ฟังเสียง แบบฝึกหัด',
+        },
+        {
+          id: 'radio-lesson',
+          order: 5,
+          title: 'บทเรียนระเบียบการวิทยุโทรศัพท์',
+          category: 'บทเรียน',
+          filterGroup: 'lesson-slide',
+          description: 'เนื้อหาหลักเกี่ยวกับระเบียบและขั้นตอนการปฏิบัติงานวิทยุโทรศัพท์',
+          url: 'https://kaijiewpoo.github.io/radio-lesson/',
+          sourceLabel: 'เว็บสื่อการสอน',
+          stepHint: 'ขั้นที่ 5 • เจาะลึกระเบียบการวิทยุโทรศัพท์',
+          artwork: 'radiotelephony',
+          keywords: 'ระเบียบการ วิทยุโทรศัพท์ ขั้นตอน การขานนามเรียกขาน บทเรียน',
+        },
+        {
+          id: 'commplan-th',
+          order: 6,
+          title: 'CommPlan TH — ระบบวางแผนการติดต่อสื่อสารวิทยุ AM (HF/NVIS) & FM (VHF/UHF)',
+          category: 'เครื่องมือ/แบบฝึก',
+          filterGroup: 'tool-practice',
+          description: 'ระบบช่วยวางแผนและการปฏิบัติงานด้านการสื่อสาร',
+          url: 'https://kaijiewpoo.github.io/commplan-th/',
+          sourceLabel: 'ระบบวางแผนสื่อสาร',
+          stepHint: 'ขั้นที่ 6 • ประยุกต์วางแผนสื่อสาร AM/FM จริง',
+          artwork: 'commplan',
+          keywords: 'CommPlan TH วางแผน สื่อสาร AM HF NVIS FM VHF UHF เครื่องมือ',
+        },
+      ];
+
+      // ================================================================
+      // 2. RADIO QUICK REFERENCE DATA
+      // ================================================================
+      const PHONETIC_DATA = [
+        ['A', 'Alpha', 'อัลฟ่า', '.-'],
+        ['B', 'Bravo', 'บราโว', '-...'],
+        ['C', 'Charlie', 'ชาร์ลี', '-.-.'],
+        ['D', 'Delta', 'เดลต้า', '-..'],
+        ['E', 'Echo', 'เอ็คโค่', '.'],
+        ['F', 'Foxtrot', 'ฟ็อกซ์ทร็อต', '..-.'],
+        ['G', 'Golf', 'กอล์ฟ', '--.'],
+        ['H', 'Hotel', 'โฮเทล', '....'],
+        ['I', 'India', 'อินเดีย', '..'],
+        ['J', 'Juliett', 'จูเลียต', '.---'],
+        ['K', 'Kilo', 'กิโล', '-.-'],
+        ['L', 'Lima', 'ลิม่า', '.-..'],
+        ['M', 'Mike', 'ไมค์', '--'],
+        ['N', 'November', 'โนเวมเบอร์', '-.'],
+        ['O', 'Oscar', 'ออสการ์', '---'],
+        ['P', 'Papa', 'ปาป้า', '.--.'],
+        ['Q', 'Quebec', 'คิวเบค', '--.-'],
+        ['R', 'Romeo', 'โรมิโอ', '.-.'],
+        ['S', 'Sierra', 'เซียร่า', '...'],
+        ['T', 'Tango', 'แทงโก้', '-'],
+        ['U', 'Uniform', 'ยูนิฟอร์ม', '..-'],
+        ['V', 'Victor', 'วิคเตอร์', '...-'],
+        ['W', 'Whiskey', 'วิสกี้', '.--'],
+        ['X', 'X-ray', 'เอ็กซ์เรย์', '-..-'],
+        ['Y', 'Yankee', 'แยงกี้', '-.--'],
+        ['Z', 'Zulu', 'ซูลู', '--..'],
+      ];
+
+      const MORSE_MAP = {
+        '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+        '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+      };
+      PHONETIC_DATA.forEach(([ch, , , code]) => { MORSE_MAP[ch] = code; });
+
+      const QCODES_DATA = [
+        ['QTH', 'ที่ตั้งสถานี / ตำแหน่งปัจจุบันอยู่ที่ใด?'],
+        ['QSL', 'ยืนยันการรับข้อความถูกต้องเรียบร้อย'],
+        ['QRZ', 'ใครกำลังเรียกขานสถานีของข้าพเจ้า?'],
+        ['QRM', 'มีสัญญาณรบกวนจากมนุษย์/สถานีอื่น'],
+        ['QRN', 'มีสัญญาณรบกวนจากธรรมชาติ/ไฟฟ้าสถิต'],
+        ['QSY', 'เปลี่ยนไปใช้ความถี่อื่นในการติดต่อ'],
+        ['QRV', 'สถานีพร้อมที่จะรับ-ส่งข้อความแล้ว'],
+        ['QRT', 'ยุติการส่งสัญญาณ / ปิดสถานี'],
+      ];
+
+      const PROWORDS_DATA = [
+        ['ROGER', 'รับทราบข้อความล่าสุดทั้งหมดแล้ว'],
+        ['WILCO', 'รับทราบและจะปฏิบัติตามคำสั่งทันที'],
+        ['OVER', 'จบข้อความของฝ่ายตน เชิญอีกฝ่ายตอบกลับ'],
+        ['OUT', 'จบการติดต่อทั้งหมด ไม่ต้องการคำตอบ'],
+        ['SAY AGAIN', 'ขอให้ทวนข้อความอีกครั้ง'],
+        ['WAIT', 'รอสักครู่ (หยุดพักการส่งชั่วคราว)'],
+        ['CORRECTION', 'ขอแก้ไขข้อความที่เพิ่งกล่าวผิด'],
+        ['AFFIRMATIVE / NEGATIVE', 'ใช่ (ถูกต้อง) / ไม่ใช่ (ไม่ถูกต้อง)'],
+      ];
+
+      // ================================================================
+      // 3. PERSISTENT STATE (localStorage)
+      // ================================================================
+      const STORAGE_COMPLETED = 'rop_completed_ids_v1';
+      const STORAGE_VISITED = 'rop_visited_map_v1';
+      const STORAGE_VIEW = 'rop_view_mode_v1';
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      let completedIds = new Set(loadJson(STORAGE_COMPLETED, []));
+      let visitedMap = loadJson(STORAGE_VISITED, {});
+      let viewMode = loadJson(STORAGE_VIEW, 'grid');
+      if (viewMode !== 'grid' && viewMode !== 'path') viewMode = 'grid';
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      // ================================================================
+      // 4. BADGE STYLES & COVER ARTWORK (EMERALD THEME)
+      // ================================================================
+      const BADGE_STYLES = {
+        'บทเรียน': {
+          bg: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 ring-1 ring-inset ring-emerald-600/20 dark:ring-emerald-400/30',
+          dot: 'bg-emerald-600 dark:bg-emerald-400',
+        },
+        'สไลด์': {
+          bg: 'bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-200 ring-1 ring-inset ring-teal-600/20 dark:ring-teal-400/30',
+          dot: 'bg-teal-500 dark:bg-teal-400',
+        },
+        'เครื่องมือ/แบบฝึก': {
+          bg: 'bg-green-50 dark:bg-green-500/15 text-green-800 dark:text-green-200 ring-1 ring-inset ring-green-600/20 dark:ring-green-400/30',
+          dot: 'bg-green-500 dark:bg-green-400',
+        },
+      };
+
+      function getCoverArtwork(type) {
+        const themes = {
+          'intro-slide': {
+            gradient: 'from-forest-950 via-teal-950 to-emerald-950',
+            tag: 'PRESENTATION • SLIDE DECK',
+            svg: `
+              <svg class="w-full h-full" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="66" y="36" width="228" height="96" rx="12" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-opacity="0.25"/>
+                <rect x="54" y="28" width="228" height="96" rx="12" fill="#04110c" fill-opacity="0.82" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5"/>
+                <circle cx="70" cy="42" r="3" fill="#34d399"/>
+                <circle cx="80" cy="42" r="3" fill="#2dd4bf"/>
+                <circle cx="90" cy="42" r="3" fill="#6ee7b7" fill-opacity="0.5"/>
+                <line x1="54" y1="52" x2="282" y2="52" stroke="#34d399" stroke-opacity="0.25"/>
+                <circle cx="94" cy="86" r="18" fill="#059669" fill-opacity="0.32" stroke="#6ee7b7" stroke-width="1.5"/>
+                <circle cx="94" cy="80" r="5.5" fill="#d1fae5"/>
+                <path d="M83 96C85 90 103 90 105 96" stroke="#d1fae5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="128" y="70" width="120" height="8" rx="4" fill="#ecfdf5" fill-opacity="0.88"/>
+                <rect x="128" y="86" width="90" height="6" rx="3" fill="#34d399" fill-opacity="0.65"/>
+                <rect x="128" y="99" width="64" height="6" rx="3" fill="#2dd4bf" fill-opacity="0.55"/>
+              </svg>
+            `,
+          },
+          'operator-slide': {
+            gradient: 'from-forest-950 via-emerald-950 to-forest-900',
+            tag: 'OPERATIONS • WORKFLOW',
+            svg: `
+              <svg class="w-full h-full" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="110" cy="80" r="42" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+                <path d="M84 82V76C84 61.64 95.64 50 110 50C124.36 50 136 61.64 136 76V82" stroke="#ecfdf5" stroke-width="3" stroke-linecap="round"/>
+                <rect x="78" y="78" width="11" height="22" rx="5.5" fill="#34d399"/>
+                <rect x="131" y="78" width="11" height="22" rx="5.5" fill="#34d399"/>
+                <path d="M136 96C136 105 128 110 118 110H112" stroke="#a7f3d0" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="110" cy="110" r="3.5" fill="#34d399"/>
+                <rect x="176" y="42" width="136" height="20" rx="6" fill="#04110c" fill-opacity="0.75" stroke="#34d399" stroke-opacity="0.4"/>
+                <circle cx="190" cy="52" r="4" fill="#34d399"/>
+                <rect x="202" y="49" width="92" height="6" rx="3" fill="#a7f3d0" fill-opacity="0.75"/>
+                <rect x="176" y="70" width="136" height="20" rx="6" fill="#04110c" fill-opacity="0.75" stroke="#34d399" stroke-opacity="0.4"/>
+                <circle cx="190" cy="80" r="4" fill="#34d399"/>
+                <rect x="202" y="77" width="76" height="6" rx="3" fill="#a7f3d0" fill-opacity="0.6"/>
+                <rect x="176" y="98" width="136" height="20" rx="6" fill="#04110c" fill-opacity="0.75" stroke="#34d399" stroke-opacity="0.4"/>
+                <circle cx="190" cy="108" r="4" fill="#2dd4bf"/>
+                <rect x="202" y="105" width="84" height="6" rx="3" fill="#a7f3d0" fill-opacity="0.5"/>
+              </svg>
+            `,
+          },
+          antenna: {
+            gradient: 'from-slate-900 via-teal-950 to-emerald-900',
+            tag: 'HF ANTENNA • RF LAB',
+            svg: `
+              <svg class="w-full h-full" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="180" cy="82" rx="115" ry="44" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <ellipse cx="180" cy="82" rx="74" ry="28" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.4"/>
+                <line x1="180" y1="30" x2="180" y2="132" stroke="#ecfdf5" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="126" y1="46" x2="234" y2="46" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="142" y1="64" x2="218" y2="64" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+                <line x1="158" y1="82" x2="202" y2="82" stroke="#a7f3d0" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M164 132L180 96L196 132" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M96 42C80 56 80 86 96 100" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" opacity="0.68"/>
+                <path d="M76 30C54 52 54 90 76 112" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round" opacity="0.38"/>
+                <path d="M264 42C280 56 280 86 264 100" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" opacity="0.68"/>
+                <path d="M284 30C306 52 306 90 284 112" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round" opacity="0.38"/>
+                <circle cx="180" cy="46" r="4" fill="#34d399"/>
+              </svg>
+            `,
+          },
+          morse: {
+            gradient: 'from-forest-950 via-green-950 to-teal-950',
+            tag: 'CW • MORSE PRACTICE',
+            svg: `
+              <svg class="w-full h-full" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="28" y1="80" x2="332" y2="80" stroke="#34d399" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <g fill="#34d399">
+                  <rect x="44" y="48" width="34" height="10" rx="5" opacity="0.88"/>
+                  <circle cx="92" cy="53" r="5" opacity="0.88"/>
+                  <rect x="108" y="48" width="34" height="10" rx="5" opacity="0.88"/>
+                  <circle cx="156" cy="53" r="5" opacity="0.88"/>
+                  <rect x="190" y="48" width="34" height="10" rx="5" fill="#86efac" opacity="0.9"/>
+                  <rect x="234" y="48" width="34" height="10" rx="5" fill="#86efac" opacity="0.9"/>
+                  <circle cx="282" cy="53" r="5" fill="#86efac" opacity="0.9"/>
+                  <rect x="296" y="48" width="22" height="10" rx="5" fill="#86efac" opacity="0.9"/>
+                </g>
+                <path d="M44 106 H82 V88 H114 V106 H134 V88 H148 V106 H184 V88 H222 V106 H244 V88 H260 V106 H316" stroke="#6ee7b7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                <text x="44" y="128" fill="#a7f3d0" fill-opacity="0.75" font-family="monospace" font-size="11" letter-spacing="2">− · − ·   − − · −</text>
+              </svg>
+            `,
+          },
+          radiotelephony: {
+            gradient: 'from-forest-950 via-emerald-950 to-green-900',
+            tag: 'VOICE • RT PROCEDURE',
+            svg: `
+              <svg class="w-full h-full" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rt-glow" x1="0" y1="0" x2="360" y2="160" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#34d399" stop-opacity="0.35"/>
+                    <stop offset="1" stop-color="#059669" stop-opacity="0.05"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="290" cy="30" r="88" fill="url(#rt-glow)"/>
+                <g stroke="#34d399" stroke-width="3" stroke-linecap="round" opacity="0.6">
+                  <line x1="210" y1="80" x2="210" y2="80"/>
+                  <line x1="224" y1="68" x2="224" y2="92"/>
+                  <line x1="238" y1="54" x2="238" y2="106"/>
+                  <line x1="252" y1="62" x2="252" y2="98"/>
+                  <line x1="266" y1="44" x2="266" y2="116"/>
+                  <line x1="280" y1="58" x2="280" y2="102"/>
+                  <line x1="294" y1="70" x2="294" y2="90"/>
+                  <line x1="308" y1="60" x2="308" y2="100"/>
+                  <line x1="322" y1="74" x2="322" y2="86"/>
+                </g>
+                <rect x="34" y="42" width="124" height="76" rx="14" fill="#04110c" fill-opacity="0.7" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+                <rect x="48" y="56" width="58" height="24" rx="5" fill="#059669" fill-opacity="0.28" stroke="#6ee7b7" stroke-opacity="0.5"/>
+                <text x="55" y="72" fill="#d1fae5" font-family="monospace" font-size="11" font-weight="600">145.000</text>
+                <circle cx="132" cy="68" r="10" stroke="#34d399" stroke-width="1.8"/>
+                <line x1="132" y1="68" x2="137" y2="63" stroke="#a7f3d0" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="48" y="92" width="22" height="12" rx="3" fill="#34d399" fill-opacity="0.35"/>
+                <rect x="76" y="92" width="22" height="12" rx="3" fill="#34d399" fill-opacity="0.22"/>
+                <rect x="104" y="92" width="38" height="12" rx="3" fill="#34d399" fill-opacity="0.52"/>
+                <path d="M158 68C174 68 182 80 198 80" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+            `,
+          },
+          commplan: {
+            gradient: 'from-forest-950 via-emerald-950 to-green-950',
+            tag: 'HF/NVIS • VHF/UHF PLANNER',
+            svg: `
+              <svg class="w-full h-full" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 44 Q180 18 336 44" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.8" stroke-dasharray="6 4"/>
+                <text x="148" y="30" fill="#6ee7b7" fill-opacity="0.8" font-family="monospace" font-size="9" letter-spacing="1.5">IONOSPHERE / NVIS</text>
+                <path d="M24 128 L108 128 L154 96 L192 114 L232 88 L272 128 L336 128" stroke="#64748b" stroke-width="1.8" fill="#04110c" fill-opacity="0.55"/>
+                <path d="M64 124 L180 38 L296 124" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="64" y1="124" x2="296" y2="124" stroke="#86efac" stroke-opacity="0.6" stroke-width="1.6" stroke-dasharray="3 4"/>
+                <circle cx="64" cy="124" r="6" fill="#04110c" stroke="#34d399" stroke-width="2.5"/>
+                <circle cx="180" cy="38" r="4.5" fill="#6ee7b7"/>
+                <circle cx="296" cy="124" r="6" fill="#04110c" stroke="#34d399" stroke-width="2.5"/>
+                <text x="48" y="145" fill="#a7f3d0" font-family="monospace" font-size="10">TX-01</text>
+                <text x="278" y="145" fill="#a7f3d0" font-family="monospace" font-size="10">RX-02</text>
+              </svg>
+            `,
+          },
+        };
+        return themes[type] || themes.radiotelephony;
+      }
+
+      // ================================================================
+      // 5. DOM REFERENCES
+      // ================================================================
+      const mediaGrid = document.getElementById('media-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultStatus = document.getElementById('result-status');
+      const searchInput = document.getElementById('search-input');
+      const searchClearBtn = document.getElementById('search-clear-btn');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const viewButtons = document.querySelectorAll('.view-btn');
+
+      // Progress & Hero Continue
+      const progressBarFill = document.getElementById('progress-bar-fill');
+      const progressBadge = document.getElementById('progress-badge');
+      const progressSubtitle = document.getElementById('progress-subtitle');
+      const resetProgressBtn = document.getElementById('reset-progress-btn');
+      const heroContinueBtn = document.getElementById('hero-continue-btn');
+      const heroContinueLabel = document.getElementById('hero-continue-label');
+
+      // Clocks
+      const clockZulu = document.getElementById('clock-zulu');
+      const clockLocal = document.getElementById('clock-local');
+      const telemetryDate = document.getElementById('telemetry-date');
+
+      // Toast
+      const toastEl = document.getElementById('toast');
+      const toastMessageEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      // QR Modal
+      const qrModal = document.getElementById('qr-modal');
+      const qrModalBackdrop = document.getElementById('qr-modal-backdrop');
+      const qrModalPanel = document.getElementById('qr-modal-panel');
+      const qrModalTitle = document.getElementById('qr-modal-title');
+      const qrTargetLabel = document.getElementById('qr-target-label');
+      const qrContainer = document.getElementById('qrcode-container');
+      const qrUrlInput = document.getElementById('qr-url-input');
+      const qrLocalNote = document.getElementById('qr-local-note');
+      const qrUpdateBtn = document.getElementById('qr-update-btn');
+      const qrCloseBtn = document.getElementById('qr-close-btn');
+      const qrCopyUrlBtn = document.getElementById('qr-copy-url-btn');
+      const qrDownloadBtn = document.getElementById('qr-download-btn');
+      let currentQrFilename = 'radio-operator-portal-qr.png';
+
+      // Quick Reference Modal
+      const refModal = document.getElementById('ref-modal');
+      const refModalBackdrop = document.getElementById('ref-modal-backdrop');
+      const refModalPanel = document.getElementById('ref-modal-panel');
+      const refCloseBtn = document.getElementById('ref-close-btn');
+      const refTabButtons = document.querySelectorAll('.ref-tab-btn');
+      const refPanels = document.querySelectorAll('.ref-panel');
+      const morseTextInput = document.getElementById('morse-text-input');
+      const morsePlayBtn = document.getElementById('morse-play-btn');
+      const morsePlayLabel = document.getElementById('morse-play-label');
+      const morsePreview = document.getElementById('morse-preview');
+      const morseLamp = document.getElementById('morse-lamp');
+
+      // ================================================================
+      // 6. LIVE ZULU (UTC) & ICT CLOCK
+      // ================================================================
+      function updateClocks() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+
+        const zH = pad(now.getUTCHours());
+        const zM = pad(now.getUTCMinutes());
+        const zS = pad(now.getUTCSeconds());
+        clockZulu.textContent = `${zH}:${zM}:${zS}Z`;
+
+        // Thailand ICT (UTC+7)
+        const ict = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+        const lH = pad(ict.getUTCHours());
+        const lM = pad(ict.getUTCMinutes());
+        const lS = pad(ict.getUTCSeconds());
+        clockLocal.textContent = `${lH}:${lM}:${lS}`;
+
+        const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        telemetryDate.textContent = `${pad(ict.getUTCDate())} ${months[ict.getUTCMonth()]} ${ict.getUTCFullYear()}`;
+      }
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      // ================================================================
+      // 7. HERO ANIMATED RF SIGNAL WAVE CANVAS
+      // ================================================================
+      (function initRfCanvas() {
+        const canvas = document.getElementById('rf-wave-canvas');
+        const hero = document.getElementById('hero-section');
+        if (!canvas || !hero) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0;
+        let height = 0;
+        let phase = 0;
+        let mouseEnergy = 0;
+        let targetEnergy = 0;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = hero.clientWidth;
+          height = hero.clientHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        hero.addEventListener('pointermove', () => {
+          targetEnergy = 1;
+        });
+        hero.addEventListener('pointerleave', () => {
+          targetEnergy = 0;
+        });
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, width, height);
+          mouseEnergy += (targetEnergy - mouseEnergy) * 0.05;
+
+          const waves = [
+            { amp: 18 + mouseEnergy * 8, freq: 0.008, speed: 0.018, yRatio: 0.62, color: 'rgba(52, 211, 153, 0.22)', lineW: 1.8 },
+            { amp: 11 + mouseEnergy * 5, freq: 0.015, speed: -0.025, yRatio: 0.66, color: 'rgba(45, 212, 191, 0.16)', lineW: 1.4 },
+            { amp: 7 + mouseEnergy * 4, freq: 0.026, speed: 0.036, yRatio: 0.58, color: 'rgba(134, 239, 172, 0.12)', lineW: 1.1 },
+          ];
+
+          waves.forEach((w, idx) => {
+            ctx.beginPath();
+            ctx.strokeStyle = w.color;
+            ctx.lineWidth = w.lineW;
+            const baseY = height * w.yRatio;
+
+            for (let x = 0; x <= width; x += 6) {
+              // Carrier envelope modulation
+              const envelope = Math.sin((x / width) * Math.PI);
+              const y =
+                baseY +
+                Math.sin(x * w.freq + phase * (idx === 1 ? -1.2 : 1) + idx * 1.4) *
+                  w.amp *
+                  (0.35 + 0.65 * envelope);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          });
+
+          if (!prefersReduced) {
+            phase += 0.024;
+            requestAnimationFrame(drawFrame);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        drawFrame();
+      })();
+
+      // ================================================================
+      // 8. PROGRESS TRACKING & HERO CONTINUE CTA
+      // ================================================================
+      function updateProgressUI() {
+        const total = MEDIA_ITEMS.length;
+        const doneCount = MEDIA_ITEMS.filter((i) => completedIds.has(i.id)).length;
+        const pct = Math.round((doneCount / total) * 100);
+
+        progressBarFill.style.width = `${pct}%`;
+        progressBadge.textContent = `${doneCount} / ${total} (${pct}%)`;
+        resetProgressBtn.classList.toggle('hidden', doneCount === 0);
+
+        if (doneCount === 0) {
+          progressSubtitle.textContent = 'กด "เรียนแล้ว" บนการ์ดแต่ละใบเพื่อบันทึกความคืบหน้าบนอุปกรณ์นี้';
+        } else if (doneCount === total) {
+          progressSubtitle.textContent = 'ยอดเยี่ยม! คุณศึกษาสื่อการเรียนรู้ครบทั้ง 6 รายการเรียบร้อยแล้ว';
+        } else {
+          progressSubtitle.textContent = `ศึกษาไปแล้ว ${doneCount} จาก ${total} รายการ — เหลืออีก ${total - doneCount} รายการ`;
+        }
+
+        // Update Hero smart continue button
+        const nextItem = MEDIA_ITEMS.find((i) => !completedIds.has(i.id)) || MEDIA_ITEMS[0];
+        heroContinueBtn.href = nextItem.url;
+        heroContinueBtn.dataset.itemId = nextItem.id;
+        if (doneCount === 0) {
+          heroContinueLabel.textContent = `เริ่มเรียนสื่อที่ 01: ${nextItem.title}`;
+        } else if (doneCount === total) {
+          heroContinueLabel.textContent = 'ทบทวนสื่อตั้งแต่บทที่ 01';
+        } else {
+          const shortTitle = nextItem.title.length > 26 ? nextItem.title.slice(0, 26) + '…' : nextItem.title;
+          heroContinueLabel.textContent = `เรียนต่อ #${String(nextItem.order).padStart(2, '0')}: ${shortTitle}`;
+        }
+      }
+
+      function toggleComplete(itemId) {
+        if (completedIds.has(itemId)) {
+          completedIds.delete(itemId);
+          showToast('ยกเลิกเครื่องหมายเรียนแล้ว');
+        } else {
+          completedIds.add(itemId);
+          const item = MEDIA_ITEMS.find((m) => m.id === itemId);
+          const allDone = completedIds.size === MEDIA_ITEMS.length;
+          showToast(
+            allDone
+              ? 'ยินดีด้วย! ศึกษาครบทั้ง 6 สื่อเรียบร้อยแล้ว'
+              : `บันทึกว่าเรียน "${item ? item.title.slice(0, 30) : ''}" แล้ว`
+          );
+        }
+        saveJson(STORAGE_COMPLETED, Array.from(completedIds));
+        updateProgressUI();
+        renderCatalog();
+      }
+
+      function markVisited(itemId) {
+        visitedMap[itemId] = Date.now();
+        saveJson(STORAGE_VISITED, visitedMap);
+        setTimeout(() => renderCatalog(), 350);
+      }
+
+      heroContinueBtn.addEventListener('click', () => {
+        if (heroContinueBtn.dataset.itemId) {
+          markVisited(heroContinueBtn.dataset.itemId);
+        }
+      });
+
+      resetProgressBtn.addEventListener('click', () => {
+        completedIds.clear();
+        visitedMap = {};
+        saveJson(STORAGE_COMPLETED, []);
+        saveJson(STORAGE_VISITED, {});
+        updateProgressUI();
+        renderCatalog();
+        showToast('รีเซ็ตความคืบหน้าเรียบร้อยแล้ว');
+      });
+
+      // ================================================================
+      // 9. RENDERING CARDS (GRID VIEW & LEARNING PATH VIEW)
+      // ================================================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatVisitedBadge(ts) {
+        if (!ts) return '';
+        const diffMin = Math.floor((Date.now() - ts) / 60000);
+        if (diffMin < 1) return 'เปิดดูเมื่อสักครู่';
+        if (diffMin < 60) return `เปิดดู ${diffMin} นาทีก่อน`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `เปิดดู ${diffHr} ชม.ก่อน`;
+        return 'เคยเปิดดูแล้ว';
+      }
+
+      function renderGridCard(item, index) {
+        const badgeStyle = BADGE_STYLES[item.category] || BADGE_STYLES['บทเรียน'];
+        const cover = getCoverArtwork(item.artwork);
+        const isDone = completedIds.has(item.id);
+        const visitedLabel = formatVisitedBadge(visitedMap[item.id]);
+
+        return `
+          <article
+            class="media-card animate-fade-up bg-white dark:bg-forest-900/95 rounded-2xl border ${
+              isDone
+                ? 'border-emerald-400/70 dark:border-emerald-400/50 ring-1 ring-emerald-500/20'
+                : 'border-emerald-900/10 dark:border-emerald-500/20'
+            } shadow-card dark:shadow-card-dark overflow-hidden flex flex-col"
+            style="animation-delay: ${index * 45}ms"
+          >
+            <!-- Cover Graphic -->
+            <div class="relative h-40 bg-gradient-to-br ${cover.gradient} overflow-hidden select-none">
+              <div class="card-cover-art w-full h-full">
+                ${cover.svg}
+              </div>
+
+              <!-- Top-left technical tag -->
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-forest-950/65 backdrop-blur-sm border border-emerald-300/15 text-[10px] font-mono tracking-wider text-emerald-200/90">
+                ${escapeHtml(cover.tag)}
+              </div>
+
+              <!-- Top-right Completed pill -->
+              ${
+                isDone
+                  ? `<div class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500 text-forest-950 text-[11px] font-heading font-semibold shadow-md">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                      เรียนแล้ว
+                    </div>`
+                  : ''
+              }
+
+              <!-- Source chip bottom-right -->
+              <div class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-md bg-forest-950/70 backdrop-blur-sm text-[11px] font-heading text-emerald-100 border border-emerald-300/15">
+                ${escapeHtml(item.sourceLabel)}
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 sm:p-6 flex-1 flex flex-col">
+              <!-- Category Badge & Number -->
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-heading font-medium ${badgeStyle.bg}">
+                  <span class="w-1.5 h-1.5 rounded-full ${badgeStyle.dot}"></span>
+                  ${escapeHtml(item.category)}
+                </span>
+                <div class="flex items-center gap-2">
+                  ${
+                    visitedLabel && !isDone
+                      ? `<span class="text-[11px] text-emerald-600 dark:text-emerald-300/80 font-heading">${escapeHtml(visitedLabel)}</span>`
+                      : ''
+                  }
+                  <span class="text-xs font-mono text-slate-400 dark:text-emerald-300/50">#${String(item.order).padStart(2, '0')}</span>
+                </div>
+              </div>
+
+              <!-- Full Title (never truncated) -->
+              <h2 class="font-heading text-base sm:text-[1.0625rem] font-semibold text-slate-900 dark:text-emerald-50 leading-snug break-words">
+                ${escapeHtml(item.title)}
+              </h2>
+
+              <!-- Short Description -->
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-emerald-100/70 leading-relaxed flex-1">
+                ${escapeHtml(item.description)}
+              </p>
+
+              <!-- Action Footer -->
+              <div class="mt-5 pt-4 border-t border-slate-100 dark:border-emerald-800/50 flex items-center gap-2">
+                <a
+                  href="${escapeHtml(item.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-visit-id="${escapeHtml(item.id)}"
+                  class="visit-link flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-forest-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-heading font-medium shadow-sm hover:shadow-md hover:shadow-emerald-500/20 transition-all duration-200 active:scale-[0.99]"
+                >
+                  <span>เข้าสู่บทเรียน</span>
+                  <svg class="btn-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+
+                <!-- Toggle Done Button -->
+                <button
+                  type="button"
+                  data-toggle-done="${escapeHtml(item.id)}"
+                  title="${isDone ? 'ยกเลิกสถานะเรียนแล้ว' : 'ทำเครื่องหมายว่าเรียนแล้ว'}"
+                  aria-label="${isDone ? 'ยกเลิกสถานะเรียนแล้ว' : 'ทำเครื่องหมายว่าเรียนแล้ว'}"
+                  class="p-2.5 rounded-xl border transition-all duration-200 active:scale-95 ${
+                    isDone
+                      ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-slate-50 dark:bg-forest-950/70 border-slate-200 dark:border-emerald-800/70 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 hover:border-emerald-400/60'
+                  }"
+                >
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+
+                <!-- Per-card QR Share Button -->
+                <button
+                  type="button"
+                  data-card-qr="${escapeHtml(item.id)}"
+                  title="สร้าง QR Code สำหรับสื่อนี้โดยเฉพาะ"
+                  aria-label="สร้าง QR Code สำหรับสื่อนี้"
+                  class="p-2.5 rounded-xl bg-slate-50 dark:bg-forest-950/70 border border-slate-200 dark:border-emerald-800/70 text-slate-500 dark:text-emerald-200/70 hover:text-emerald-700 dark:hover:text-emerald-300 hover:border-emerald-400/60 transition-all duration-200 active:scale-95"
+                >
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm3 0h2v2h-2v-2zm-3 3h2v3h-2v-3zm3 2h2v1h-2v-1zm-6-5h2v2h-2v-2zm0 4h2v2h-2v-2z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderPathCard(item, index, totalFiltered) {
+        const badgeStyle = BADGE_STYLES[item.category] || BADGE_STYLES['บทเรียน'];
+        const cover = getCoverArtwork(item.artwork);
+        const isDone = completedIds.has(item.id);
+        const isNext = !isDone && MEDIA_ITEMS.find((m) => !completedIds.has(m.id))?.id === item.id;
+
+        return `
+          <div class="relative flex gap-4 sm:gap-6 animate-fade-up" style="animation-delay: ${index * 45}ms">
+            <!-- Left Timeline Track -->
+            <div class="flex flex-col items-center shrink-0">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-mono text-xs font-bold border-2 transition-all ${
+                isDone
+                  ? 'bg-emerald-500 border-emerald-400 text-forest-950 shadow-md shadow-emerald-500/30'
+                  : isNext
+                  ? 'bg-forest-900 dark:bg-emerald-500/20 border-emerald-400 text-emerald-300 ring-4 ring-emerald-500/15'
+                  : 'bg-white dark:bg-forest-900 border-emerald-900/20 dark:border-emerald-700 text-slate-500 dark:text-emerald-300/70'
+              }">
+                ${
+                  isDone
+                    ? '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                    : String(item.order).padStart(2, '0')
+                }
+              </div>
+              ${
+                index < totalFiltered - 1
+                  ? `<div class="w-0.5 flex-1 my-2 rounded-full ${isDone ? 'bg-emerald-400' : 'bg-emerald-900/15 dark:bg-emerald-800/70'}"></div>`
+                  : ''
+              }
+            </div>
+
+            <!-- Right Horizontal Card -->
+            <article class="media-card flex-1 mb-5 bg-white dark:bg-forest-900/95 rounded-2xl border ${
+              isDone
+                ? 'border-emerald-400/70 dark:border-emerald-400/50'
+                : isNext
+                ? 'border-emerald-500/60 dark:border-emerald-400/60 shadow-md'
+                : 'border-emerald-900/10 dark:border-emerald-500/20'
+            } shadow-card dark:shadow-card-dark overflow-hidden flex flex-col sm:flex-row">
+              <!-- Compact Cover -->
+              <div class="relative sm:w-56 h-36 sm:h-auto bg-gradient-to-br ${cover.gradient} overflow-hidden shrink-0 select-none">
+                <div class="card-cover-art w-full h-full">
+                  ${cover.svg}
+                </div>
+                <div class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded-md bg-forest-950/70 backdrop-blur-sm text-[10px] font-heading text-emerald-100 border border-emerald-300/15">
+                  ${escapeHtml(item.sourceLabel)}
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-heading font-medium ${badgeStyle.bg}">
+                        <span class="w-1.5 h-1.5 rounded-full ${badgeStyle.dot}"></span>
+                        ${escapeHtml(item.category)}
+                      </span>
+                      <span class="text-xs font-heading text-emerald-700 dark:text-emerald-300/80">${escapeHtml(item.stepHint)}</span>
+                    </div>
+                    ${
+                      isNext
+                        ? '<span class="text-[11px] font-heading font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">แนะนำถัดไป</span>'
+                        : ''
+                    }
+                  </div>
+
+                  <h2 class="font-heading text-base sm:text-lg font-semibold text-slate-900 dark:text-emerald-50 leading-snug break-words">
+                    ${escapeHtml(item.title)}
+                  </h2>
+                  <p class="mt-1.5 text-sm text-slate-600 dark:text-emerald-100/70 leading-relaxed">
+                    ${escapeHtml(item.description)}
+                  </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-emerald-800/50 flex flex-wrap items-center gap-2">
+                  <a
+                    href="${escapeHtml(item.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-visit-id="${escapeHtml(item.id)}"
+                    class="visit-link inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-forest-900 dark:bg-emerald-600 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-heading font-medium transition-all"
+                  >
+                    <span>เข้าสู่บทเรียน</span>
+                    <svg class="btn-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-toggle-done="${escapeHtml(item.id)}"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-heading font-medium transition-all ${
+                      isDone
+                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-slate-50 dark:bg-forest-950/70 border-slate-200 dark:border-emerald-800/70 text-slate-600 dark:text-emerald-200/75 hover:border-emerald-400/60'
+                    }"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>${isDone ? 'เรียนแล้ว' : 'ทำเครื่องหมายว่าเรียนแล้ว'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-card-qr="${escapeHtml(item.id)}"
+                    title="สร้าง QR Code สำหรับสื่อนี้"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-forest-950/70 border border-slate-200 dark:border-emerald-800/70 text-slate-500 dark:text-emerald-200/70 hover:text-emerald-700 dark:hover:text-emerald-300 text-xs font-heading font-medium transition-all"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm3 0h2v2h-2v-2zm-3 3h2v3h-2v-3zm3 2h2v1h-2v-1zm-6-5h2v2h-2v-2zm0 4h2v2h-2v-2z" />
+                    </svg>
+                    <span>QR สื่อนี้</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      function updateFilterButtonStyles() {
+        filterButtons.forEach((btn) => {
+          const isSelected = btn.dataset.filter === activeFilter;
+          const badge = btn.querySelector('.count-badge');
+
+          btn.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            btn.className = 'filter-btn active font-heading text-sm font-medium px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2 bg-forest-900 dark:bg-emerald-600 text-white shadow-sm';
+            if (badge) {
+              badge.className = 'count-badge text-xs px-2 py-0.5 rounded-full bg-emerald-500/25 dark:bg-forest-950/40 text-emerald-200 dark:text-white';
+            }
+          } else {
+            btn.className = 'filter-btn font-heading text-sm font-medium px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2 bg-emerald-50/70 dark:bg-forest-950/70 text-slate-600 dark:text-emerald-200/75 hover:bg-emerald-100/70 dark:hover:bg-forest-800';
+            if (badge) {
+              badge.className = 'count-badge text-xs px-2 py-0.5 rounded-full bg-white dark:bg-forest-900 text-emerald-800 dark:text-emerald-300';
+            }
+          }
+        });
+      }
+
+      function updateViewButtonStyles() {
+        viewButtons.forEach((btn) => {
+          const active = btn.dataset.view === viewMode;
+          if (active) {
+            btn.className = 'view-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-medium transition-all bg-forest-900 dark:bg-emerald-600 text-white shadow-sm';
+          } else {
+            btn.className = 'view-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-medium transition-all text-slate-600 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-white';
+          }
+        });
+      }
+
+      function bindCardSpotlight() {
+        mediaGrid.querySelectorAll('.media-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      function renderCatalog() {
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = MEDIA_ITEMS.filter((item) => {
+          const matchesCategory = activeFilter === 'all' || item.filterGroup === activeFilter;
+          if (!matchesCategory) return false;
+          if (!q) return true;
+          const haystack = `${item.title} ${item.category} ${item.description} ${item.sourceLabel} ${item.keywords}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        updateFilterButtonStyles();
+        updateViewButtonStyles();
+
+        if (filtered.length === 0) {
+          mediaGrid.innerHTML = '';
+          mediaGrid.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          resultStatus.textContent = 'ไม่พบสื่อการเรียนรู้ที่ตรงกับเงื่อนไข';
+        } else {
+          mediaGrid.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+
+          if (viewMode === 'grid') {
+            mediaGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+            mediaGrid.innerHTML = filtered.map((item, idx) => renderGridCard(item, idx)).join('');
+          } else {
+            mediaGrid.className = 'max-w-4xl mx-auto flex flex-col';
+            mediaGrid.innerHTML = filtered
+              .map((item, idx) => renderPathCard(item, idx, filtered.length))
+              .join('');
+          }
+
+          bindCardSpotlight();
+
+          const filterLabels = {
+            all: 'ทั้งหมด',
+            'lesson-slide': 'หมวดบทเรียน/สไลด์',
+            'tool-practice': 'หมวดเครื่องมือ/แบบฝึก',
+          };
+
+          if (q) {
+            resultStatus.textContent = `พบ ${filtered.length} รายการ จากการค้นหา "${searchQuery.trim()}" (${filterLabels[activeFilter]})`;
+          } else {
+            resultStatus.textContent = `แสดงสื่อการเรียนรู้${activeFilter === 'all' ? 'ทั้งหมด' : 'ใน' + filterLabels[activeFilter]} ${filtered.length} รายการ`;
+          }
+        }
+      }
+
+      // Event delegation for dynamic cards
+      mediaGrid.addEventListener('click', (e) => {
+        const doneBtn = e.target.closest('[data-toggle-done]');
+        if (doneBtn) {
+          toggleComplete(doneBtn.dataset.toggleDone);
+          return;
+        }
+
+        const cardQrBtn = e.target.closest('[data-card-qr]');
+        if (cardQrBtn) {
+          const item = MEDIA_ITEMS.find((m) => m.id === cardQrBtn.dataset.cardQr);
+          if (item) {
+            openQrModal({
+              title: `QR Code: สื่อที่ #${String(item.order).padStart(2, '0')}`,
+              label: item.title,
+              url: item.url,
+              filename: `qr-${item.id}.png`,
+            });
+          }
+          return;
+        }
+
+        const visitLink = e.target.closest('[data-visit-id]');
+        if (visitLink) {
+          markVisited(visitLink.dataset.visitId);
+        }
+      });
+
+      // ================================================================
+      // 10. FILTER, VIEW MODE, THEME & KEYBOARD SHORTCUTS
+      // ================================================================
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderCatalog();
+        });
+      });
+
+      viewButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewMode = btn.dataset.view;
+          saveJson(STORAGE_VIEW, viewMode);
+          renderCatalog();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        searchClearBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderCatalog();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.add('hidden');
+        searchInput.focus();
+        renderCatalog();
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        activeFilter = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.add('hidden');
+        renderCatalog();
+      });
+
+      // Dark/Light Mode Toggle
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('rop_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+        showToast(isDark ? 'เปิดโหมดกลางคืน (Night Ops) แล้ว' : 'เปิดโหมดสว่าง (Daylight) แล้ว');
+      });
+
+      // Keyboard shortcut: '/' to focus search, 'Escape' to close modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!qrModal.classList.contains('hidden')) closeQrModal();
+          if (!refModal.classList.contains('hidden')) closeRefModal();
+          return;
+        }
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && qrModal.classList.contains('hidden') && refModal.classList.contains('hidden')) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // ================================================================
+      // 11. TOAST & CLIPBOARD COPY
+      // ================================================================
+      function showToast(message) {
+        toastMessageEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
+      }
+
+      async function copyTextToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+          }
+          showToast(successMsg || 'คัดลอกลิงก์หน้าเว็บนี้เรียบร้อยแล้ว');
+        } catch (_) {
+          showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกจากแถบที่อยู่');
+        }
+      }
+
+      document.getElementById('nav-copy-btn').addEventListener('click', () => {
+        copyTextToClipboard(window.location.href, 'คัดลอกลิงก์หน้าเว็บนี้เรียบร้อยแล้ว');
+      });
+
+      document.getElementById('footer-copy-btn').addEventListener('click', () => {
+        copyTextToClipboard(window.location.href, 'คัดลอกลิงก์หน้าเว็บนี้เรียบร้อยแล้ว');
+      });
+
+      // ================================================================
+      // 12. QR CODE MODAL LOGIC (PORTAL & PER-CARD)
+      // ================================================================
+      function renderQRCode(targetUrl) {
+        const cleanUrl = (targetUrl || '').trim() || window.location.href;
+        qrContainer.innerHTML = '';
+
+        if (typeof window.QRCode === 'undefined') {
+          qrContainer.innerHTML =
+            '<p class="text-xs text-rose-600 px-3">กำลังโหลดไลบรารี QR Code หรือไม่สามารถเชื่อมต่อ CDN ได้</p>';
+          return;
+        }
+
+        new window.QRCode(qrContainer, {
+          text: cleanUrl,
+          width: 216,
+          height: 216,
+          colorDark: '#071c14',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.H,
+        });
+      }
+
+      function openQrModal(opts) {
+        const options = opts || {};
+        const targetUrl = options.url || window.location.href;
+        qrModalTitle.textContent = options.title || 'QR Code สำหรับแชร์หน้า Portal';
+        qrTargetLabel.textContent = options.label || 'คลังสื่อการเรียนรู้: การปฏิบัติงานของพนักงานวิทยุ';
+        currentQrFilename = options.filename || 'radio-operator-portal-qr.png';
+
+        qrUrlInput.value = targetUrl;
+        qrLocalNote.classList.toggle('hidden', !targetUrl.startsWith('file://'));
+
+        renderQRCode(targetUrl);
+
+        qrModal.classList.remove('hidden');
+        qrModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+          qrModalBackdrop.classList.remove('opacity-0');
+          qrModalBackdrop.classList.add('opacity-100');
+          qrModalPanel.classList.remove('opacity-0', 'scale-95');
+          qrModalPanel.classList.add('opacity-100', 'scale-100');
+        });
+      }
+
+      function closeQrModal() {
+        qrModalBackdrop.classList.remove('opacity-100');
+        qrModalBackdrop.classList.add('opacity-0');
+        qrModalPanel.classList.remove('opacity-100', 'scale-100');
+        qrModalPanel.classList.add('opacity-0', 'scale-95');
+
+        setTimeout(() => {
+          qrModal.classList.add('hidden');
+          qrModal.classList.remove('flex');
+          if (refModal.classList.contains('hidden')) {
+            document.body.style.overflow = '';
+          }
+        }, 220);
+      }
+
+      document.getElementById('nav-qr-btn').addEventListener('click', () => openQrModal());
+      document.getElementById('footer-qr-btn').addEventListener('click', () => openQrModal());
+      qrCloseBtn.addEventListener('click', closeQrModal);
+      qrModalBackdrop.addEventListener('click', closeQrModal);
+
+      qrUpdateBtn.addEventListener('click', () => {
+        const val = qrUrlInput.value.trim();
+        if (!val) {
+          showToast('กรุณากรอก URL ที่ต้องการสร้าง QR Code');
+          return;
+        }
+        renderQRCode(val);
+        showToast('อัปเดต QR Code เรียบร้อยแล้ว');
+      });
+
+      qrUrlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          qrUpdateBtn.click();
+        }
+      });
+
+      qrCopyUrlBtn.addEventListener('click', () => {
+        copyTextToClipboard(qrUrlInput.value.trim() || window.location.href, 'คัดลอกลิงก์จาก QR Code แล้ว');
+      });
+
+      qrDownloadBtn.addEventListener('click', () => {
+        const canvas = qrContainer.querySelector('canvas');
+        const img = qrContainer.querySelector('img');
+        let dataUrl = '';
+
+        if (canvas) {
+          const pad = 20;
+          const out = document.createElement('canvas');
+          out.width = canvas.width + pad * 2;
+          out.height = canvas.height + pad * 2;
+          const ctx = out.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, out.width, out.height);
+          ctx.drawImage(canvas, pad, pad);
+          dataUrl = out.toDataURL('image/png');
+        } else if (img && img.src) {
+          dataUrl = img.src;
+        }
+
+        if (!dataUrl) {
+          showToast('ไม่พบรูปภาพ QR Code สำหรับบันทึก');
+          return;
+        }
+
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = currentQrFilename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('บันทึกรูปภาพ QR Code เรียบร้อยแล้ว');
+      });
+
+      // ================================================================
+      // 13. RADIO QUICK REFERENCE MODAL & LIVE WEB AUDIO MORSE ENGINE
+      // ================================================================
+      let audioCtx = null;
+      let morseTimers = [];
+      let activeOscillators = [];
+      let isPlayingMorse = false;
+
+      function stopMorsePlayback() {
+        morseTimers.forEach((id) => clearTimeout(id));
+        morseTimers = [];
+        activeOscillators.forEach((osc) => {
+          try {
+            osc.stop();
+            osc.disconnect();
+          } catch (_) {}
+        });
+        activeOscillators = [];
+        isPlayingMorse = false;
+        morseLamp.classList.remove('morse-lamp-on');
+        morsePlayLabel.textContent = 'ส่งเสียง';
+        document.querySelectorAll('.phonetic-card-active').forEach((el) => {
+          el.classList.remove('phonetic-card-active', 'ring-2', 'ring-emerald-400', 'bg-emerald-50', 'dark:bg-emerald-500/20');
+        });
+      }
+
+      function textToMorseString(text) {
+        return text
+          .toUpperCase()
+          .trim()
+          .split(/\s+/)
+          .map((word) =>
+            word
+              .split('')
+              .map((c) => MORSE_MAP[c] || '')
+              .filter(Boolean)
+              .join(' ')
+          )
+          .filter(Boolean)
+          .join(' / ');
+      }
+
+      function playMorseText(text, highlightEl) {
+        stopMorsePlayback();
+        const morse = textToMorseString(text);
+        if (!morse) {
+          showToast('กรุณากรอกตัวอักษรภาษาอังกฤษ A–Z หรือตัวเลข 0–9');
+          return;
+        }
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast('เบราว์เซอร์นี้ไม่รองรับเสียง Web Audio');
+          return;
+        }
+
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        isPlayingMorse = true;
+        morsePlayLabel.textContent = 'หยุด';
+        if (highlightEl) {
+          highlightEl.classList.add('phonetic-card-active', 'ring-2', 'ring-emerald-400', 'bg-emerald-50', 'dark:bg-emerald-500/20');
+        }
+
+        const dotSec = 0.075; // ~16 WPM crisp & easy to learn
+        const freq = 700; // Classic 700 Hz CW tone
+        let t = audioCtx.currentTime + 0.04;
+        let offsetMs = 40;
+
+        for (let i = 0; i < morse.length; i++) {
+          const sym = morse[i];
+          if (sym === '.' || sym === '-') {
+            const dur = sym === '.' ? dotSec : dotSec * 3;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+
+            // Smooth 5ms ramp to avoid clicks
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.18, t + 0.005);
+            gain.gain.setValueAtTime(0.18, t + dur - 0.005);
+            gain.gain.linearRampToValueAtTime(0.0001, t + dur);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.01);
+            activeOscillators.push(osc);
+
+            const startMs = offsetMs;
+            const endMs = offsetMs + dur * 1000;
+            morseTimers.push(setTimeout(() => morseLamp.classList.add('morse-lamp-on'), startMs));
+            morseTimers.push(setTimeout(() => morseLamp.classList.remove('morse-lamp-on'), endMs));
+
+            t += dur + dotSec;
+            offsetMs += (dur + dotSec) * 1000;
+          } else if (sym === ' ') {
+            t += dotSec * 2;
+            offsetMs += dotSec * 2000;
+          } else if (sym === '/') {
+            t += dotSec * 4;
+            offsetMs += dotSec * 4000;
+          }
+        }
+
+        morseTimers.push(setTimeout(() => stopMorsePlayback(), offsetMs + 60));
+      }
+
+      function populateReferenceModal() {
+        // Phonetic grid
+        const phoneticGrid = document.getElementById('phonetic-grid');
+        phoneticGrid.innerHTML = PHONETIC_DATA.map(
+          ([letter, word, thai, code]) => `
+            <button
+              type="button"
+              data-play-char="${letter}"
+              class="text-left p-3 rounded-xl bg-slate-50/80 dark:bg-forest-950/70 hover:bg-emerald-50 dark:hover:bg-forest-850 border border-emerald-900/10 dark:border-emerald-800/60 hover:border-emerald-400/60 transition-all group"
+            >
+              <div class="flex items-baseline justify-between">
+                <span class="font-mono text-lg font-bold text-emerald-700 dark:text-emerald-300">${letter}</span>
+                <span class="font-mono text-xs text-emerald-600/80 dark:text-emerald-300/75 tracking-widest">${code.replace(/\./g, '·').replace(/-/g, '−')}</span>
+              </div>
+              <div class="font-heading text-sm font-semibold text-slate-800 dark:text-emerald-50 mt-0.5">${word}</div>
+              <div class="text-[11px] text-slate-500 dark:text-emerald-200/60">${thai}</div>
+            </button>
+          `
+        ).join('');
+
+        phoneticGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-play-char]');
+          if (!btn) return;
+          const ch = btn.dataset.playChar;
+          morseTextInput.value = ch;
+          morsePreview.textContent = textToMorseString(ch);
+          playMorseText(ch, btn);
+        });
+
+        // Q-Codes grid
+        document.getElementById('qcodes-grid').innerHTML = QCODES_DATA.map(
+          ([code, desc]) => `
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/80 dark:bg-forest-950/70 border border-emerald-900/10 dark:border-emerald-800/60">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white shrink-0">${code}</span>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-emerald-100/85 leading-relaxed">${desc}</p>
+            </div>
+          `
+        ).join('');
+
+        // Voice Prowords grid
+        document.getElementById('prowords-grid').innerHTML = PROWORDS_DATA.map(
+          ([word, desc]) => `
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/80 dark:bg-forest-950/70 border border-emerald-900/10 dark:border-emerald-800/60">
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-600/15 dark:bg-teal-500/20 text-teal-800 dark:text-teal-200 border border-teal-500/25 shrink-0">${word}</span>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-emerald-100/85 leading-relaxed">${desc}</p>
+            </div>
+          `
+        ).join('');
+      }
+
+      function switchRefTab(tabName) {
+        refTabButtons.forEach((btn) => {
+          const active = btn.dataset.refTab === tabName;
+          if (active) {
+            btn.className = 'ref-tab-btn font-heading text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-t-xl border-b-2 border-emerald-600 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300 bg-white dark:bg-forest-900 transition-colors whitespace-nowrap';
+          } else {
+            btn.className = 'ref-tab-btn font-heading text-xs sm:text-sm font-medium px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-slate-500 dark:text-emerald-200/60 hover:text-emerald-800 dark:hover:text-emerald-200 transition-colors whitespace-nowrap';
+          }
+        });
+
+        refPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `ref-panel-${tabName}`);
+        });
+      }
+
+      function openRefModal() {
+        refModal.classList.remove('hidden');
+        refModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+          refModalBackdrop.classList.remove('opacity-0');
+          refModalBackdrop.classList.add('opacity-100');
+          refModalPanel.classList.remove('opacity-0', 'scale-95');
+          refModalPanel.classList.add('opacity-100', 'scale-100');
+        });
+      }
+
+      function closeRefModal() {
+        stopMorsePlayback();
+        refModalBackdrop.classList.remove('opacity-100');
+        refModalBackdrop.classList.add('opacity-0');
+        refModalPanel.classList.remove('opacity-100', 'scale-100');
+        refModalPanel.classList.add('opacity-0', 'scale-95');
+
+        setTimeout(() => {
+          refModal.classList.add('hidden');
+          refModal.classList.remove('flex');
+          if (qrModal.classList.contains('hidden')) {
+            document.body.style.overflow = '';
+          }
+        }, 220);
+      }
+
+      document.getElementById('nav-ref-btn').addEventListener('click', openRefModal);
+      document.getElementById('hero-ref-btn').addEventListener('click', openRefModal);
+      document.getElementById('footer-ref-btn').addEventListener('click', openRefModal);
+      refCloseBtn.addEventListener('click', closeRefModal);
+      refModalBackdrop.addEventListener('click', closeRefModal);
+
+      refTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchRefTab(btn.dataset.refTab));
+      });
+
+      morseTextInput.addEventListener('input', () => {
+        morsePreview.textContent = textToMorseString(morseTextInput.value) || '—';
+      });
+
+      morsePlayBtn.addEventListener('click', () => {
+        if (isPlayingMorse) {
+          stopMorsePlayback();
+        } else {
+          playMorseText(morseTextInput.value);
+        }
+      });
+
+      morseTextInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          playMorseText(morseTextInput.value);
+        }
+      });
+
+      // ================================================================
+      // 14. INITIALIZE APP
+      // ================================================================
+      populateReferenceModal();
+      switchRefTab('phonetic');
+      updateProgressUI();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>
